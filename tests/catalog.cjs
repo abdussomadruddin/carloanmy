@@ -86,4 +86,14 @@ for (const model of catalog.Jetour.filter(m => ['Dashing', 'VT9', 'T2'].includes
 }
 assert.equal(catalog.Jetour.find(m => m.name === 'T1').estimated, true);
 assert.equal(catalog.Jetour.find(m => m.name === 'T2 i-DM').needsConfirmation, true);
-console.log('PASS: official October lineup and retail prices, inclusive Sport Edition aerokit, HEV/PHEV separation, repaired sources, retained unresolved checks and unchanged rebate policy.');
+const rebateAt = (year, date) => vm.runInContext(`findOfficialRebate('Chery', 'Omoda E5', '150kW', '${year}', '${date}')`, context);
+assert.equal(rebateAt('2026', '2026-11-12').amount, 38178);
+assert.equal(rebateAt('2025', '2026-11-12').amount, 47178);
+assert.equal(rebateAt('2026', '2026-11-12').kind, 'priceDifference');
+assert.equal(rebateAt('2026', '2026-11-11'), null);
+assert.equal(rebateAt('2026', '2026-11-13'), null);
+assert.equal(rebateAt('2024', '2026-11-12'), null);
+assert.equal(rebateAt('', '2026-11-12'), null);
+assert.equal(catalog.Chery.find(m => m.name === 'Omoda E5').variants[0].bodyPrice, 146978);
+assert.equal(vm.runInContext("findOfficialRebate('Chery', 'Tiggo Cross', '1.5 Hybrid CSH', '2026', '2026-11-12')", context), null);
+console.log('PASS: catalog retail prices and lineup, retained unresolved checks, November E5 model-year rebates and strict verification-date bounds.');

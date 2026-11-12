@@ -41,7 +41,14 @@ const OFFICIAL_REBATES = {
   },
   Chery: {
     "Chery O5": { "1.5 Turbo": [cheryPriceOffer(116800, 105800, "2026"), cheryPriceOffer(116800, 99800, "2025")] },
-    "Omoda E5": { "150kW": [cheryPriceOffer(146978, 108800, "2026"), cheryPriceOffer(146978, 99800, "2025")] },
+    "Omoda E5": { "150kW": [
+      cheryPriceOffer(146978, 108800, "2026"), cheryPriceOffer(146978, 99800, "2025"),
+      ...["2026", "2025"].map(year => ({
+        ...cheryPriceOffer(146978, year === "2026" ? 108800 : 99800, year),
+        validFrom: "2026-11-12", verifiedThrough: "2026-11-12", checkedAt: "2026-11-12",
+        note: "YOM " + year + "; beza retail dengan harga promosi rasmi. Disahkan 12 Nov 2026; stok terhad, tarikh tamat tidak diterbitkan. Hadiah dan charging credit tidak dikira sebagai cash rebate.",
+      })),
+    ] },
     "Tiggo Cross": { "1.5 Hybrid CSH": rebateOffer(7888, "https://www.chery.my/promotion/", "Rebate rasmi YOM 2025 sahaja; stok terhad. Tidak ditambah pada harga promosi lain.", { year: "2025" }) },
     "Tiggo 8 PHEV": { "1.5 TGDI + DHT CSH": cheryPriceOffer(159800, 138800, "2025") },
   },
@@ -57,7 +64,7 @@ const REBATE_AUDIT_SOURCES = {
   BYD: { checkedAt: "2026-10-04", source: "https://byd.simemotors.my/news-events", note: "Tiada rebate HQ Oktober tepat setiap varian dapat disahkan. Hadiah, cabutan bertuah dan promosi tamat September tidak digunakan." },
   Jaecoo: { checkedAt: "2026-10-04", source: "https://www.omodajaecoo.com.my/", note: "Program affiliate memerlukan organisasi/kelayakan dan kelulusan HQ; bukan cash rebate umum. Amaun Oktober tepat belum disahkan." },
   OMODA: { checkedAt: "2026-10-04", source: "https://www.omodajaecoo.com.my/", note: "Program affiliate bersyarat; amaun cash rebate Oktober tepat C9/C9 PHEV belum disahkan. Default kosong." },
-  Chery: { checkedAt: "2026-10-04", source: "https://www.chery.my/promotion/", note: "Laman masih berjudul kempen Merdeka/Malaysia Day; kesahan Oktober bagi tawaran YOM 2025/2026 belum disahkan. Tidak menyambung snapshot September." },
+  Chery: { checkedAt: "2026-11-12", source: "https://www.chery.my/promotion/", note: "E5: harga promosi tepat YOM 2026 RM108,800 / YOM 2025 RM99,800 disahkan hari ini sahaja; tarikh tamat tidak diterbitkan. Tawaran model lain berlabel from atau pilihan servis/cash tidak dijadikan rebate universal. Snapshot lama tidak dipanjangkan." },
   Jetour: { checkedAt: "2026-10-04", source: "https://jetour.com.my/discover/events-campaigns/", note: "Senarai kempen masih menawarkan promosi Januari dan diskaun penjawat awam bersyarat. Tiada rebate umum Oktober tepat disahkan." },
 };
 function findOfficialRebate(brand, model, variant, year, date) {

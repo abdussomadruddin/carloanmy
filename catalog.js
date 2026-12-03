@@ -23,7 +23,7 @@ const NEW_BRAND_CHECKED_AT = "2026-10-29";
 const launchOffer = (amount, source) => ({ rebate: { amount, source, label: "Harga pengenalan rasmi; tertakluk syarat dan stok.", verifiedThrough: "2026-09-30" } });
 const CAR_CATALOG = {
   Proton: [
-    catalogModel("NEW S70 1.5 i-GT", protonPdf("wzjbgkbt", "proton-s70mc2_pm_22092026"), [
+    catalogModel("S70 1.5 i-GT", protonPdf("wzjbgkbt", "proton-s70mc2_pm_22092026"), [
       ["Lite", 59165, 59800], ["Prime", 62165, 62800],
     ], { effectiveAt: "2026-09-22", ...launchOffer(3000, "https://www.proton.com/models/s70-prime-lite") }),
     catalogModel("S70 Turbo", protonPdf("5o1jezwa", "proton-s70mc_pm_22092026"), [

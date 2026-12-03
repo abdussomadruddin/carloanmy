@@ -10,7 +10,7 @@ vm.runInNewContext(fs.readFileSync(path.join(root, 'catalog.js'), 'utf8') + ';gl
 const catalog = JSON.parse(JSON.stringify(context.catalog));
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 0.005, `${actual} != ${expected}`);
 function expectedRebate(brand, model, variant) {
-  if (brand === 'Proton') return { 'NEW S70 1.5 i-GT': 3000, 'e.MAS 5': 3000, 'e.MAS 7': 7000, 'e.MAS 7 PHEV': 4000 }[model] || 0;
+  if (brand === 'Proton') return { 'S70 1.5 i-GT': 3000, 'e.MAS 5': 3000, 'e.MAS 7': 7000, 'e.MAS 7 PHEV': 4000 }[model] || 0;
   if (brand === 'Perodua' && model === 'QV-E') return 16500;
   if (brand === 'Honda') {
     if (model === 'City Hatchback') return 6000;
@@ -41,7 +41,7 @@ function expectedRebate(brand, model, variant) {
   };
   try {
     let v = await values();
-    assert.equal(v.model, 'NEW S70 1.5 i-GT');
+    assert.equal(v.model, 'S70 1.5 i-GT');
     assert.equal(v.interestRate, 2.5);
     assert.equal(v.loanPeriod, 9);
     assert.equal(v.rebate, 3000);
@@ -173,7 +173,7 @@ function expectedRebate(brand, model, variant) {
       for (const model of models) {
         for (const variant of model.variants) {
           await select(brand, model.name, variant.name);
-          const expected = brand === 'Proton' ? (model.name === 'e.MAS 5' ? 3000 : model.name === 'e.MAS 7' ? 7000 : model.name === 'NEW S70 1.5 i-GT' && variant.name === 'Lite' ? 3000 : 0) : 0;
+          const expected = brand === 'Proton' ? (model.name === 'e.MAS 5' ? 3000 : model.name === 'e.MAS 7' ? 7000 : model.name === 'S70 1.5 i-GT' && variant.name === 'Lite' ? 3000 : 0) : 0;
           assert.equal(await page.inputValue('#rebate'), expected ? String(expected) : '', `October default: ${brand} ${model.name} ${variant.name}`);
           v = await values();
           assert.equal(v.rebate, expected);
@@ -186,7 +186,7 @@ function expectedRebate(brand, model, variant) {
     await select('Proton', 'e.MAS 7', 'Premium Plus');
     await page.fill('#rebate', '1234');
     assert.equal((await values()).rebate, 1234);
-    await select('Proton', 'NEW S70 1.5 i-GT', 'Prime');
+    await select('Proton', 'S70 1.5 i-GT', 'Prime');
     assert.equal(await page.inputValue('#rebate'), '');
     await page.clock.setSystemTime(new Date('2026-10-05T04:00:00Z'));
     await reset();

@@ -7,7 +7,7 @@ const cheryPriceOffer = (retail, promotion, year) => rebateOffer(retail - promot
 const recheckedOctober = offer => [offer, { ...offer, validFrom: "2026-10-04", verifiedThrough: "2026-10-04", checkedAt: "2026-10-04", note: offer.note + " Disahkan semula di laman HQ pada 4 Okt 2026; tarikh tamat tidak diterbitkan." }];
 const OFFICIAL_REBATES = {
   Proton: {
-    "NEW S70 1.5 i-GT": {
+    "S70 1.5 i-GT": {
       Lite: recheckedOctober(rebateOffer(3000, "https://www.proton.com/models/s70-prime-lite", "Harga pengenalan rasmi: RM59,800 → RM56,800. Tertakluk syarat dan stok.", { validFrom: "2026-09-22" })),
       Prime: rebateOffer(3000, "https://www.proton.com/models/s70-prime-lite", "Harga pengenalan rasmi: RM62,800 → RM59,800. Tertakluk syarat dan stok.", { validFrom: "2026-09-22" }),
     },

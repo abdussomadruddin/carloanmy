@@ -7,7 +7,7 @@ const root=path.resolve(__dirname,'..');
     const context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage(),errors=[];
     page.on('pageerror',e=>errors.push(e.message));let logged=false,failSave=true,writes=[],requests=[];
     const old=new Date(Date.now()-4*86400000).toISOString(),recent=new Date().toISOString();
-    const seed={id:'11111111-1111-4111-8111-111111111111',name:'Customer A',phone:'+60123456789',brand:'Proton',model:'NEW S70 1.5 i-GT',variant:'Lite',color:'White',remark:'Ready',status:'Submission',activity_at:old};
+    const seed={id:'11111111-1111-4111-8111-111111111111',name:'Customer A',phone:'+60123456789',brand:'Proton',model:'S70 1.5 i-GT',variant:'Lite',color:'White',remark:'Ready',status:'Submission',activity_at:old};
     const records=[seed,...['Rejected','Delivered','Cancelled'].map((status,i)=>({...seed,id:'terminal-'+i,name:status,status})),{...seed,id:'recent',name:'Recent',activity_at:recent}];
     await page.route('https://pro.test/**',async route=>{
       const url=new URL(route.request().url());if(url.pathname==='/api/app'){

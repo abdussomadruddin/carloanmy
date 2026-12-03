@@ -1,5 +1,5 @@
 const DEFAULT_STATE = {
-  brand: "Proton", model: "NEW S70 1.5 i-GT", variant: "Lite",
+  brand: "Proton", model: "S70 1.5 i-GT", variant: "Lite",
   insuranceOption: "with", ncd: 0, depositOption: "full", customDeposit: 0, loanPeriod: 9,
 };
 const INSURANCE_RATE = 0.033;

@@ -23,7 +23,7 @@ const expected = {
   },
   GWM: {
     'WEY G9 Hi4 HEV': [249800],
-    'WEY G9 Hi4 PHEV': [269800], 'HAVAL H6 HEV': [139800], 'ORA GOOD CAT': [110580],
+    'WEY G9 Hi4 PHEV': [269800], 'HAVAL H6 HEV': [139800], 'ORA 5 Hi2 HEV': [106800], 'ORA GOOD CAT': [110580],
     'ORA GOOD CAT GT': [120620], 'TANK 300': [250000], 'TANK 300 HEV': [259800],
     'TANK 500 HEV': [328800, 336800],
   },
@@ -54,7 +54,7 @@ for (const [brand, models] of Object.entries(expected)) {
   assert.deepEqual(Array.from(catalog[brand], m => m.name), Object.keys(models));
   for (const model of catalog[brand]) {
     const retainedCheck = (brand === 'Mazda' && model.name !== 'CX-30') || (brand === 'BYD' && model.name === '2026 ATTO 3');
-    assert.equal(model.checkedAt, retainedCheck ? '2026-10-02' : '2026-10-29');
+    assert.equal(model.checkedAt, model.name === 'ORA 5 Hi2 HEV' ? '2026-12-03' : retainedCheck ? '2026-10-02' : '2026-10-29');
     assert.deepEqual(Array.from(model.variants, v => v.bodyPrice), models[model.name], `${brand}: ${model.name}`);
     assert.equal(new Set(model.variants.map(v => v.name)).size, model.variants.length);
     for (const variant of model.variants) {
@@ -65,7 +65,13 @@ for (const [brand, models] of Object.entries(expected)) {
   assert.equal(vm.runInContext(`REBATE_AUDIT_SOURCES[${JSON.stringify(brand)}].checkedAt`, context), '2026-10-04');
 }
 assert.equal(catalog.Mitsubishi.find(m => m.name === 'Triton').variants.at(-1).needsConfirmation, true);
-assert.ok(!catalog.GWM.some(m => m.name.includes('ORA 5')));
+assert.equal(catalog.GWM.find(m => m.name === 'ORA 5 Hi2 HEV').powertrain, 'Hybrid');
+const rs = catalog.Proton.find(m => m.name === 'S70 RS');
+assert.deepEqual(Array.from(rs.variants, v => [v.name, v.sellingPrice, v.bodyPrice]), [['1.5TD Premium', 80165, 80800], ['1.5TD Sportline', 80576, 84800]]);
+const yaris = catalog.Toyota.find(m => m.name === 'Yaris');
+assert.equal(yaris.effectiveAt, '2026-11-16');
+assert.deepEqual(Array.from(yaris.variants, v => v.bodyPrice), [90400, 96400]);
+assert.match(catalog.BYD.find(m => m.name === '2026 ATTO 3').source, /^https:\/\/byd\.simemotors\.my\//);
 const hatchback = catalog.Honda.find(m => m.name === 'City Hatchback');
 assert.deepEqual(Array.from(hatchback.variants, v => v.name), ['1.5L V', '1.5L RS', '1.5L e:HEV RS']);
 assert.deepEqual(Array.from(hatchback.variants, v => v.bodyPrice), [95900, 100900, 112900]);

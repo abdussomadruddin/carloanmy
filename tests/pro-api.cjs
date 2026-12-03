@@ -100,7 +100,8 @@ test('unchanged case and profile saves do not rewrite rows or auth metadata',asy
   assert.equal((await request('pro-profile-save',{body:{id,name:'Agent',phone:body.phone}})).code,200);
   assert.equal(writes.length,0);
 });
-test('appointment validates timezone, future time and type; cron rejects missing or wrong secret',async()=>{
+test('appointment validates timezone, future time and type; cron rejects missing or wrong secret',async(t)=>{
+  t.mock.method(Date, 'now', () => Date.parse('2026-11-30T00:00:00Z'));
   let saved;global.fetch=async(url,opts)=>{if(url.endsWith('/auth/v1/user'))return new Response(JSON.stringify(user));if(opts.method==='POST')saved=JSON.parse(opts.body);return new Response('[]');};
   const body={id,name:'Customer',phone:'+60123456789',type:'Delivery',starts_at:'2026-12-01T10:00:00+08:00',status:'Scheduled',case_id:''};
   assert.equal((await request('pro-appointment-save',{body})).code,200);assert.equal(saved.starts_at,'2026-12-01T02:00:00.000Z');

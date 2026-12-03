@@ -29,6 +29,9 @@ const CAR_CATALOG = {
     catalogModel("S70 Turbo", protonPdf("5o1jezwa", "proton-s70mc_pm_22092026"), [
       ["1.5TD Premium", 79165, 79800], ["1.5TD Flagship", 87565, 89800], ["1.5TD Flagship X", 88686, 94800],
     ], { effectiveAt: "2026-09-22" }),
+    catalogModel("S70 RS", protonPdf("3lxaxh4u", "pm-2027-proton-s70-rs-pricelist-01122026"), [
+      ["1.5TD Premium", 80165, 80800], ["1.5TD Sportline", 80576, 84800],
+    ], { checkedAt: "2026-12-03", effectiveAt: "2026-12-01", note: "OTR sebelum rebat pelancaran. Rebat RM5,000 tertakluk tempahan selewatnya 31 Dis 2026 dan pendaftaran selewatnya 31 Mac 2027." }),
     catalogModel("All New Saga", protonPdf("ip4lyxes", "all-new-proton-saga-pricelist_pm"), [
       ["1.5 Standard", 38405, 38990], ["1.5 Executive", 44405, 44990], ["1.5 Premium", 49405, 49990],
     ], { effectiveAt: "2025-11-27" }),
@@ -121,7 +124,7 @@ const CAR_CATALOG = {
     catalogModel("Vios", toyotaPdf("vios-hev/july-2026/1.0-pm(ip)-vios"), [
       ["1.5E AT", 90310, 90600], ["1.5G AT", 96310, 96600], ["1.5 HEV AT", 103610, 103900], ["1.5 HEV GR-S AT", 109610, 109900],
     ], { effectiveAt: "2026-07-01", paintNote: "Warna premium / 2-tone mengikut varian: +RM400 hingga RM1,800; rujuk pricelist." }),
-    catalogModel("Yaris", toyotaPdf("yaris/july-2026/1.0-pm(ip)-yaris-price-list"), [["1.5E AT", 87710, 88000], ["1.5G AT", 91310, 91600]], { effectiveAt: "2026-07-01" }),
+    catalogModel("Yaris", toyotaPdf("yaris/november-2026/1.0-pm%28ipte%29-yaris-price-list"), [["1.5E AT", 90110, 90400], ["1.5G AT", 96110, 96400]], { checkedAt: "2026-12-03", effectiveAt: "2026-11-16" }),
     catalogModel("Yaris Cross", toyotaPdf("toyota-yaris-cros-and-hev/july-2026/1.0-pm(ip)-yaris-cross"), [["1.5S", 99580, 99900], ["1.5S HEV", 109580, 109900]], { effectiveAt: "2026-07-01", paintNote: "Platinum Pearl White: +RM400." }),
     catalogModel("Corolla", toyotaPdf("corolla/july-2026/1.0-pm-(ipte)-corolla"), [["1.8G AT", 144120.8, 144800], ["1.8 GR Sport AT", 149120.8, 149800]], { effectiveAt: "2026-07-01", paintNote: "Premium / 2-tone: +RM800 hingga RM2,000 mengikut varian; rujuk pricelist." }),
     catalogModel("Corolla Cross", toyotaPdf("corolla-cross/july-2026/v2/1.0-pm(ip)-corolla-cross-price-list"), [
@@ -274,6 +277,9 @@ const CAR_CATALOG = {
     catalogModel("HAVAL H6 HEV", "https://www.gwm.com.my/content/dam/gwm/pages/my/en/models/haval-h6-hev/gwm_h6_flyer_wm_fa4.pdf", [
       ["Ultra", 139380, 139800],
     ], { checkedAt: NEW_BRAND_CHECKED_AT, powertrain: "Hybrid" }),
+    catalogModel("ORA 5 Hi2 HEV", "https://www.gwm.com.my/content/dam/gwm/pages/my/en/models/ora-5-hev/1118/m4gwm00013_gwm_ora_5_launch_wm_a4_flyer_wcm.pdf", [
+      ["Pro", 106380, 106800],
+    ], { checkedAt: "2026-12-03", effectiveAt: "2026-11-19", powertrain: "Hybrid", note: "OTR sebelum rebat; tawaran pelancaran terhad kepada 1,000 pendaftaran pertama atau sehingga 31 Dis 2026, mana yang terdahulu." }),
     catalogModel("ORA GOOD CAT", "https://www.gwm.com.my/content/dam/gwm/pages/my/en/models/ora-good-cat/ora_flyer_west_malaysia_0326.pdf", [
       ["Ultra", 109800, 110580],
     ], { checkedAt: NEW_BRAND_CHECKED_AT, powertrain: "EV" }),
@@ -300,7 +306,7 @@ const CAR_CATALOG = {
     ], { checkedAt: NEW_BRAND_CHECKED_AT, effectiveAt: "2026-01-01", powertrain: "EV" }),
     catalogModel("ATTO 2", bydPdf("ATTO_2"), [["ATTO 2", 100000, 100820]],
       { checkedAt: NEW_BRAND_CHECKED_AT, effectiveAt: "2026-01-01", powertrain: "EV" }),
-    catalogModel("2026 ATTO 3", "https://drive.google.com/file/d/1Qy3WraoV9PIa4085AiZG-kW7zm6fk0Qh/view", [
+    catalogModel("2026 ATTO 3", "https://byd.simemotors.my/pub/media/wysiwyg/2026-spec-price/BYD_26_Brochure_ATTO_3_Performance_WM.pdf", [
       ["Ultra", 125800, 126660], ["Premium", 138800, 139835], ["Performance", 149800, 151165],
     ], { checkedAt: "2026-10-02", effectiveAt: "2026-01-01", powertrain: "EV", note: "PDF PM dipautkan terus oleh pengedar rasmi di byd.simemotors.my/byd-atto-3." }),
     catalogModel("DOLPHIN", bydPdf("DOLPHIN"), [

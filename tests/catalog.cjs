@@ -36,7 +36,10 @@ const expected = {
 assert.equal(Object.keys(catalog).length, 12);
 assert.deepEqual(Array.from(catalog.OMODA, m => m.name), ['C9', 'C9 PHEV', 'C7']);
 assert.deepEqual(Array.from(catalog.OMODA[0].variants, v => v.bodyPrice), [168800, 188800]);
-assert.equal(catalog.OMODA[1].variants[0].bodyPrice, 208800);\nassert.deepEqual(Array.from(catalog.OMODA[2].variants, v => v.bodyPrice), [129000]);\nassert.equal(catalog.OMODA[2].effectiveAt, '2026-12-04');\nassert.equal(catalog.OMODA[2].powertrain, undefined);
+assert.equal(catalog.OMODA[1].variants[0].bodyPrice, 208800);
+assert.deepEqual(Array.from(catalog.OMODA[2].variants, v => v.bodyPrice), [129000]);
+assert.equal(catalog.OMODA[2].effectiveAt, '2026-12-04');
+assert.equal(catalog.OMODA[2].powertrain, undefined);
 assert.equal(catalog.OMODA[1].powertrain, 'PHEV');
 for (const model of catalog.OMODA) {
   assert.equal(model.checkedAt, model.name === 'C7' ? '2026-12-31' : '2026-10-29');
@@ -65,7 +68,9 @@ for (const [brand, models] of Object.entries(expected)) {
   assert.equal(vm.runInContext(`REBATE_AUDIT_SOURCES[${JSON.stringify(brand)}].checkedAt`, context), '2026-10-04');
 }
 assert.equal(catalog.Mitsubishi.find(m => m.name === 'Triton').variants.at(-1).needsConfirmation, true);
-assert.equal(catalog.GWM.find(m => m.name === 'ORA 5 Hi2 HEV').powertrain, 'Hybrid');\nassert.deepEqual(Array.from(catalog.BYD.find(m => m.name === 'SEALION 8').variants, v => [v.sellingPrice, v.bodyPrice]), [[238800, 240215], [258800, 262415]]);\nassert.equal(catalog.Proton.some(m => m.name === 'Persona'), false);
+assert.equal(catalog.GWM.find(m => m.name === 'ORA 5 Hi2 HEV').powertrain, 'Hybrid');
+assert.deepEqual(Array.from(catalog.BYD.find(m => m.name === 'SEALION 8').variants, v => [v.sellingPrice, v.bodyPrice]), [[238800, 240215], [258800, 262415]]);
+assert.equal(catalog.Proton.some(m => m.name === 'Persona'), false);
 const rs = catalog.Proton.find(m => m.name === 'S70 RS');
 assert.deepEqual(Array.from(rs.variants, v => [v.name, v.sellingPrice, v.bodyPrice]), [['1.5TD Premium', 80165, 80800], ['1.5TD Sportline', 80576, 84800]]);
 const yaris = catalog.Toyota.find(m => m.name === 'Yaris');

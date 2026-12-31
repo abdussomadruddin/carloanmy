@@ -35,11 +35,6 @@ const CAR_CATALOG = {
     catalogModel("All New Saga", protonPdf("ip4lyxes", "all-new-proton-saga-pricelist_pm"), [
       ["1.5 Standard", 38405, 38990], ["1.5 Executive", 44405, 44990], ["1.5 Premium", 49405, 49990],
     ], { effectiveAt: "2025-11-27" }),
-    catalogModel("Persona", "https://www.proton.com/models/persona", [
-      ["1.6 Standard CVT", 47215, 47800, { source: protonPdf("5lifygov", "pm-persona-standard") }],
-      ["1.6 Executive CVT", 52715, 53300, { source: protonPdf("jewb1kp0", "pm-persona-executive") }],
-      ["1.6 Premium CVT", 57715, 58300, { source: protonPdf("dwslx0px", "pm-persona-premium") }],
-    ]),
     catalogModel("Iriz", "https://www.proton.com/models/iriz", [
       ["1.3 Standard CVT", 42385, 42800, { source: protonPdf("ohdf145c", "pm-iriz-standard") }],
       ["1.6 Executive CVT", 49715, 50300, { source: protonPdf("5rxbyokc", "pm-iriz-executive") }],
@@ -174,6 +169,9 @@ const CAR_CATALOG = {
     catalogModel("C9 PHEV", jaecooPdf("C9_PHEV_Pricelist_PM_August"), [
       ["1.5T SHS-P 3 DHT AWD", 208400, 208800],
     ], { checkedAt: CATALOG_CHECKED_AT, effectiveAt: "2026-08-01", powertrain: "PHEV", paintNote: "Matte Grey: +RM3,000." }),
+    catalogModel("C7", "https://omodajaecoo.com.my/news-events/the-all-new-omoda-c7-launches-in-malaysia-from-rm129000-with-exclusive-launch-price-redefining-neo-future-c-segment-urban-mobility", [
+      ["1.6T FWD", null, 129000],
+    ], { checkedAt: "2026-12-31", effectiveAt: "2026-12-04", note: "Satu varian; harga rasmi OTR tanpa insurans." }),
   ],
   Chery: [
     catalogModel("Tiggo Cross", cheryPdf("2026/10", "PM_Tiggo_Cross_Pricelist_070102026_FA"), [
@@ -318,5 +316,8 @@ const CAR_CATALOG = {
     catalogModel("2026 SEALION 7", "https://byd.simemotors.my/pub/media/wysiwyg/2026-spec-price/BYD_26_2026_SEALION_7_Brochure_Final_WM.pdf", [
       ["Dynamic", 163800, 164700], ["Premium", 188800, 189835], ["Performance", 203800, 205465],
     ], { checkedAt: NEW_BRAND_CHECKED_AT, effectiveAt: "2026-01-01", powertrain: "EV" }),
+    catalogModel("SEALION 8", "https://byd.simemotors.my/pub/media/wysiwyg/2026-spec-price/BYD_26_SEALION_8_Price_List_WM.pdf", [
+      ["Premium", 238800, 240215], ["Performance", 258800, 262415],
+    ], { checkedAt: "2026-12-31", effectiveAt: "2026-12-17", powertrain: "EV" }),
   ],
 };

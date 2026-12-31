@@ -318,6 +318,6 @@ const CAR_CATALOG = {
     ], { checkedAt: NEW_BRAND_CHECKED_AT, effectiveAt: "2026-01-01", powertrain: "EV" }),
     catalogModel("SEALION 8", "https://byd.simemotors.my/pub/media/wysiwyg/2026-spec-price/BYD_26_SEALION_8_Price_List_WM.pdf", [
       ["Premium", 238800, 240215], ["Performance", 258800, 262415],
-    ], { checkedAt: "2026-12-31", effectiveAt: "2026-12-17", powertrain: "EV" }),
+    ], { checkedAt: "2026-12-31", effectiveAt: "2026-12-17", powertrain: "PHEV" }),
   ],
 };

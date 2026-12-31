@@ -1,9 +1,10 @@
 const assert=require('node:assert/strict');
 const {test,after}=require('node:test');
 const handler=require('../api/app');
-const originalFetch=global.fetch,env={...process.env};
+const originalFetch=global.fetch,originalDateNow=Date.now,env={...process.env};
+Date.now=()=>Date.parse('2026-12-30T00:00:00Z');
 Object.assign(process.env,{SUPABASE_URL:'https://test.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'service-secret',SUPABASE_PUBLISHABLE_KEY:'public-key',ADMIN_EMAIL:'admin@test.example'});
-after(()=>{global.fetch=originalFetch;process.env=env;});
+after(()=>{global.fetch=originalFetch;Date.now=originalDateNow;process.env=env;});
 const user={id:'11111111-1111-4111-8111-111111111111',email:'agent@test.example',email_confirmed_at:'2026-01-01'};
 const id='33333333-3333-4333-8333-333333333333';
 async function request(action,{body,method=body?'POST':'GET',cookie='__Host-carloan-agent=access-token',origin='https://carloanmalaysia.vercel.app',authorization,native=false,id:queryID}={}){

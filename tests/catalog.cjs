@@ -70,6 +70,7 @@ for (const [brand, models] of Object.entries(expected)) {
 assert.equal(catalog.Mitsubishi.find(m => m.name === 'Triton').variants.at(-1).needsConfirmation, true);
 assert.equal(catalog.GWM.find(m => m.name === 'ORA 5 Hi2 HEV').powertrain, 'Hybrid');
 assert.deepEqual(Array.from(catalog.BYD.find(m => m.name === 'SEALION 8').variants, v => [v.sellingPrice, v.bodyPrice]), [[238800, 240215], [258800, 262415]]);
+assert.equal(catalog.BYD.find(m => m.name === 'SEALION 8').powertrain, 'PHEV');
 assert.equal(catalog.Proton.some(m => m.name === 'Persona'), false);
 const rs = catalog.Proton.find(m => m.name === 'S70 RS');
 assert.deepEqual(Array.from(rs.variants, v => [v.name, v.sellingPrice, v.bodyPrice]), [['1.5TD Premium', 80165, 80800], ['1.5TD Sportline', 80576, 84800]]);

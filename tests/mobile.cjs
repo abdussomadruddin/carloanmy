@@ -56,6 +56,7 @@ async function mockInstalled(page, permission, existing = true, installed = true
   }
   try {
     const desktop = await pageFor(null, 1280); await desktop.clock.install(); await desktop.goto(base);
+    assert.equal(await desktop.locator('#appMenuButton svg').count(), 1, 'Top-right settings icon is bundled and rendered');
     assert.equal(await desktop.locator('#dialogTitle').innerText(), 'Jadikan Car Loan MY sebagai app');
     assert.equal(await desktop.locator('.install-steps li').count(), 4);
     assert.ok(await desktop.locator('#dialogClose').isVisible());

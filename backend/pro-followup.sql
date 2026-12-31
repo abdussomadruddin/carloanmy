@@ -24,7 +24,7 @@ language sql security definer set search_path='' as $$
       and u.email_confirmed_at is not null
       and (now() at time zone 'Asia/Kuala_Lumpur')::time >= time '08:00'
       and (now() at time zone 'Asia/Kuala_Lumpur')::time < time '08:10'
-      and now()<timestamptz '2027-01-01 00:00:00+08'
+      and now()<timestamptz '2027-02-01 00:00:00+08'
       and not exists(select 1 from public.car_agent_followup_push p
         where p.subscription_id=d.subscription_id
         and p.day=(now() at time zone 'Asia/Kuala_Lumpur')::date)

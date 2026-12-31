@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const {test,after}=require('node:test');
 const handler=require('../api/app');
 const originalFetch=global.fetch,originalDateNow=Date.now,env={...process.env};
-Date.now=()=>Date.parse('2026-12-30T00:00:00Z');
+Date.now=()=>Date.parse('2027-01-31T15:00:00Z');
 Object.assign(process.env,{SUPABASE_URL:'https://test.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'service-secret',SUPABASE_PUBLISHABLE_KEY:'public-key',ADMIN_EMAIL:'admin@test.example'});
 after(()=>{global.fetch=originalFetch;Date.now=originalDateNow;process.env=env;});
 const user={id:'11111111-1111-4111-8111-111111111111',email:'agent@test.example',email_confirmed_at:'2026-01-01'};
@@ -31,6 +31,14 @@ test('agent login and registration use password auth and HttpOnly cookies, never
 test('refresh restores only agent session and no private token is returned',async()=>{
   global.fetch=async url=>{assert.ok(url.includes('grant_type=refresh_token'));return new Response(JSON.stringify({access_token:'new-access',refresh_token:'new-refresh',user}));};
   const res=await request('pro-session',{cookie:'__Host-carloan-agent-refresh=old-refresh'});assert.equal(res.code,200);assert.equal(res.data.email,user.email);assert.ok(!JSON.stringify(res.data).includes('refresh'));assert.equal(res.headers['Set-Cookie'].length,2);assert.ok(res.headers['Set-Cookie'].some(cookie=>cookie.includes('carloan-agent-refresh=')&&cookie.includes('Max-Age=31536000')));
+});
+test('PRO free access remains active through January 31 Malaysia time and expires at February 1',async t=>{
+  global.fetch=async()=>new Response(JSON.stringify(user));
+  t.mock.method(Date,'now',()=>Date.parse('2027-01-31T15:59:59Z'));
+  const lastMinute=await request('pro-session');assert.equal(lastMinute.code,200);assert.equal(lastMinute.data.active,true);assert.equal(lastMinute.data.freeUntil,'2027-01-31');
+  t.mock.method(Date,'now',()=>Date.parse('2027-01-31T16:00:00Z'));
+  const expired=await request('pro-session');assert.equal(expired.code,200);assert.equal(expired.data.active,false);
+  assert.equal((await request('pro-cases')).code,403);
 });
 test('duplicate registration tells the user to login or use another email without creating a session',async()=>{
   let valid=true,writes=0;

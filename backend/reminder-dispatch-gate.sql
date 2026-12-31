@@ -37,7 +37,7 @@ select case when kind='appointment' then
  and c.status not in('Rejected','Delivered','Cancelled')
  and c.activity_at<=((t.day+make_time(t.hour,0,0)) at time zone 'Asia/Kuala_Lumpur')-interval '72 hours'
  and coalesce(u.raw_app_meta_data->>'pro_disabled','false')<>'true'
- and u.email_confirmed_at is not null and now()<timestamptz '2027-01-01 00:00:00+08'
+ and u.email_confirmed_at is not null and now()<timestamptz '2027-02-01 00:00:00+08'
  and not exists(select 1 from public.car_agent_followup_push p
  where p.subscription_id=d.subscription_id and p.day=t.day and p.slot_hour=t.hour))
  else false end;

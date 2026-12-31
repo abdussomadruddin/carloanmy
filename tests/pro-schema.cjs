@@ -54,6 +54,11 @@ const {PGlite}=require('@electric-sql/pglite');
     await db.exec(fs.readFileSync('backend/reminder-v2.sql','utf8'));
     const gate=fs.readFileSync('backend/reminder-dispatch-gate.sql','utf8');
     await db.exec(gate.slice(0,gate.indexOf('-- Keep both minute schedules'))+'commit;');
+    await db.exec(fs.readFileSync('supabase/migrations/20270101000000_extend_pro_free_trial_january.sql','utf8'));
+    for(const signature of ['public.car_claim_followup_push()','public.car_reminder_work_due(text)']){
+      const definition=(await db.query('select pg_get_functiondef($1::regprocedure) as definition',[signature])).rows[0].definition;
+      assert.ok(definition.includes('2027-02-01 00:00:00+08'));assert.ok(!definition.includes('2027-01-01 00:00:00+08'));
+    }
     const workDue=async kind=>(await db.query('select public.car_reminder_work_due($1) as due',[kind])).rows[0].due;
     assert.equal(await workDue('appointment'),false);
     assert.equal(await workDue('invalid'),false);

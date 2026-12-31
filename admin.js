@@ -94,7 +94,7 @@
       const date = document.createElement('small'); date.textContent = new Date(a.created_at).toLocaleString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur' });
       const delivery = a.delivery || { sent: 0, failed: 0, processing: 0, total: 0 };
       const metrics = document.createElement('dl'); metrics.className = 'push-delivery-metrics';
-      for (const [key, label, iconName] of [['sent','Diterima provider','check-circle-2'],['failed','Gagal','circle-alert'],['processing','Sedang diproses','clock-3']]) {
+      for (const [key, label, iconName] of [['sent','Diterima provider','check-circle-2'],['failed','Gagal','circle-alert'],['processing','Sedang diproses','clock']]) {
         const cell = document.createElement('div'); cell.className = 'push-metric-' + key;
         const labelNode = document.createElement('dt'); const icon = document.createElement('i'); icon.dataset.lucide = iconName; labelNode.append(icon, document.createTextNode(label));
         const value = document.createElement('dd'); value.textContent = delivery[key]; cell.append(labelNode, value); metrics.append(cell);

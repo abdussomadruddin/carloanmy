@@ -30,16 +30,16 @@ const expected = {
   BYD: {
     'SEAL 6': [100770, 116680], 'The New SEAL': [172835, 193465], 'ATTO 2': [100820],
     '2026 ATTO 3': [126660, 139835, 151165], DOLPHIN: [100740, 125760],
-    M6: [110600, 124660], '2026 SEALION 7': [164700, 189835, 205465],
+    M6: [110600, 124660], '2026 SEALION 7': [164700, 189835, 205465], 'SEALION 8': [240215, 262415],
   },
 };
 assert.equal(Object.keys(catalog).length, 12);
-assert.deepEqual(Array.from(catalog.OMODA, m => m.name), ['C9', 'C9 PHEV']);
+assert.deepEqual(Array.from(catalog.OMODA, m => m.name), ['C9', 'C9 PHEV', 'C7']);
 assert.deepEqual(Array.from(catalog.OMODA[0].variants, v => v.bodyPrice), [168800, 188800]);
-assert.equal(catalog.OMODA[1].variants[0].bodyPrice, 208800);
+assert.equal(catalog.OMODA[1].variants[0].bodyPrice, 208800);\nassert.deepEqual(Array.from(catalog.OMODA[2].variants, v => v.bodyPrice), [129000]);\nassert.equal(catalog.OMODA[2].effectiveAt, '2026-12-04');\nassert.equal(catalog.OMODA[2].powertrain, undefined);
 assert.equal(catalog.OMODA[1].powertrain, 'PHEV');
 for (const model of catalog.OMODA) {
-  assert.equal(model.checkedAt, '2026-10-29');
+  assert.equal(model.checkedAt, model.name === 'C7' ? '2026-12-31' : '2026-10-29');
   for (const variant of model.variants) {
     assert.equal(variant.bodyPrice, variant.otrPrice);
     assert.equal(vm.runInContext(`findOfficialRebate('OMODA', ${JSON.stringify(model.name)}, ${JSON.stringify(variant.name)}, '2026', '2026-10-03')`, context), null);
@@ -54,7 +54,7 @@ for (const [brand, models] of Object.entries(expected)) {
   assert.deepEqual(Array.from(catalog[brand], m => m.name), Object.keys(models));
   for (const model of catalog[brand]) {
     const retainedCheck = (brand === 'Mazda' && model.name !== 'CX-30') || (brand === 'BYD' && model.name === '2026 ATTO 3');
-    assert.equal(model.checkedAt, model.name === 'ORA 5 Hi2 HEV' ? '2026-12-03' : retainedCheck ? '2026-10-02' : '2026-10-29');
+    assert.equal(model.checkedAt, model.name === 'SEALION 8' ? '2026-12-31' : model.name === 'ORA 5 Hi2 HEV' ? '2026-12-03' : retainedCheck ? '2026-10-02' : '2026-10-29');
     assert.deepEqual(Array.from(model.variants, v => v.bodyPrice), models[model.name], `${brand}: ${model.name}`);
     assert.equal(new Set(model.variants.map(v => v.name)).size, model.variants.length);
     for (const variant of model.variants) {
@@ -65,7 +65,7 @@ for (const [brand, models] of Object.entries(expected)) {
   assert.equal(vm.runInContext(`REBATE_AUDIT_SOURCES[${JSON.stringify(brand)}].checkedAt`, context), '2026-10-04');
 }
 assert.equal(catalog.Mitsubishi.find(m => m.name === 'Triton').variants.at(-1).needsConfirmation, true);
-assert.equal(catalog.GWM.find(m => m.name === 'ORA 5 Hi2 HEV').powertrain, 'Hybrid');
+assert.equal(catalog.GWM.find(m => m.name === 'ORA 5 Hi2 HEV').powertrain, 'Hybrid');\nassert.deepEqual(Array.from(catalog.BYD.find(m => m.name === 'SEALION 8').variants, v => [v.sellingPrice, v.bodyPrice]), [[238800, 240215], [258800, 262415]]);\nassert.equal(catalog.Proton.some(m => m.name === 'Persona'), false);
 const rs = catalog.Proton.find(m => m.name === 'S70 RS');
 assert.deepEqual(Array.from(rs.variants, v => [v.name, v.sellingPrice, v.bodyPrice]), [['1.5TD Premium', 80165, 80800], ['1.5TD Sportline', 80576, 84800]]);
 const yaris = catalog.Toyota.find(m => m.name === 'Yaris');
